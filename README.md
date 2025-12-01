@@ -104,6 +104,49 @@ X-Client-ID: <your_client_id>
 X-Client-Secret: <your_client_secret>
 ```
 
+#### Scopes
+
+Client tokens support granular access control through scopes. Available scopes:
+
+| Scope | Description |
+|-------|-------------|
+| `read:health` | Access health check endpoint |
+| `read:users` | Read user data |
+| `write:users` | Create/update user data |
+| `read:data` | Read application data |
+| `write:data` | Create/update application data |
+| `admin` | Full access to all endpoints |
+
+#### Configuration
+
+Configure multiple clients with different scopes using the `CLIENTS` environment variable:
+
+```bash
+# Format: clientId:clientSecret:scope1,scope2;clientId2:clientSecret2:scope3
+CLIENTS=readonly-client:secret1:read:health,read:users;admin-client:secret2:admin
+```
+
+Or use the legacy single-client configuration (grants admin scope):
+
+```bash
+CLIENT_ID=your_client_id
+CLIENT_SECRET=your_client_secret
+```
+
+#### Usage in Routes
+
+Use the `requireClientScopes` factory to protect routes:
+
+```typescript
+import { requireClientScopes } from './middleware/clientAuth.js';
+
+// Require specific scopes
+fastify.get('/users', { preHandler: requireClientScopes(['read:users']) }, handler);
+
+// Require multiple scopes
+fastify.post('/users', { preHandler: requireClientScopes(['read:users', 'write:users']) }, handler);
+```
+
 ## Project Structure
 
 ```
@@ -127,10 +170,12 @@ src/
 | `npm run build` | Build TypeScript to JavaScript |
 | `npm start` | Start the production server |
 | `npm run dev` | Start development server with hot reload |
-| `npm run lint` | Run ESLint |
-| `npm run lint:fix` | Fix ESLint errors |
-| `npm run format` | Format code with Prettier |
-| `npm run format:check` | Check code formatting |
+| `npm run lint` | Run Biome linter |
+| `npm run lint:fix` | Fix linting issues with Biome |
+| `npm run format` | Format code with Biome |
+| `npm run format:check` | Check code formatting with Biome |
+| `npm run check` | Run Biome linting and formatting checks |
+| `npm run check:fix` | Fix linting and formatting issues with Biome |
 | `npm run typecheck` | Run TypeScript type checking |
 
 ## License

@@ -1,5 +1,5 @@
-import type { FastifyRequest, FastifyReply } from 'fastify';
 import { clerkClient, verifyToken } from '@clerk/fastify';
+import type { FastifyReply, FastifyRequest } from 'fastify';
 import config from '../config/index.js';
 
 export interface AuthenticatedRequest extends FastifyRequest {
