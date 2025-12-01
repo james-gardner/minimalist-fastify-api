@@ -50,13 +50,13 @@ export async function clientAuthMiddleware(
 
   if (!clientId || !clientSecret) {
     return reply.status(401).send({
-      error: 'Unauthorized: Missing client credentials',
+      error: 'Unauthorized',
     });
   }
 
   if (!validateClientCredentials(clientId, clientSecret)) {
     return reply.status(401).send({
-      error: 'Unauthorized: Invalid client credentials',
+      error: 'Unauthorized',
     });
   }
 
